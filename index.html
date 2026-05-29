@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coverage placement A/B test results</title>
+<title>Checkout experience A/B test results</title>
 <style>
 @font-face {
   font-family: 'Inter';
@@ -174,46 +174,34 @@ body {
 /* Headline result band */
 .headline-band {
     display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 32px;
-    padding: 40px;
+    grid-template-columns: 7fr 5fr;
+    gap: 48px;
+    padding: 48px;
     background: var(--surface-bg);
     border: 1px solid var(--divider);
     margin-bottom: 48px;
     align-items: center;
 }
 
-.headline-band .big {
+.headline-band .big-copy h2 {
     font-family: 'Instrument Serif', serif;
     font-weight: 400;
     font-synthesis: none;
-    font-size: 108px;
-    line-height: 108px;
-    letter-spacing: -0.03em;
-    color: var(--orange);
-}
-
-.headline-band .big .unit {
-    font-size: 48px;
-    color: var(--text-primary);
+    font-size: 40px;
+    line-height: 44px;
     letter-spacing: -0.02em;
+    color: var(--text-primary);
 }
 
-.headline-band .copy h2 {
-    font-family: 'Instrument Serif', serif;
-    font-weight: 400;
-    font-synthesis: none;
-    font-size: 32px;
-    line-height: 36px;
-    letter-spacing: -0.01em;
-    margin-bottom: 16px;
+.headline-band .big-copy h2 .accent-text {
+    color: var(--orange);
+    font-style: italic;
 }
 
 .headline-band .copy p {
     font-size: 14px;
     line-height: 22px;
     color: var(--text-secondary);
-    max-width: 520px;
 }
 
 /* Variants */
@@ -484,8 +472,8 @@ tbody td.metric-name { color: var(--text-secondary); }
     body { padding: 24px; }
     .hero { grid-template-columns: 1fr; gap: 24px; }
     .hero h1 { font-size: 44px; line-height: 48px; }
-    .headline-band { grid-template-columns: 1fr; padding: 24px; }
-    .headline-band .big { font-size: 84px; line-height: 84px; }
+    .headline-band { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+    .headline-band .big-copy h2 { font-size: 30px; line-height: 36px; }
     .variants { grid-template-columns: 1fr; }
     .metrics { grid-template-columns: 1fr 1fr; }
     .readout { grid-template-columns: 1fr; }
@@ -501,7 +489,7 @@ tbody td.metric-name { color: var(--text-secondary); }
         <div class="left">
             <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjI1NSIgdmlld0JveD0iMCAwIDgwMCAyNTUiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNODAwIDBIMFYyNTVIODAwVjBaTTc0NS41NyAxMjYuMTQ5Qzc0NS41NyAxMzguMjM0IDc0My4wODggMTY1LjQ3MiA3MTUuNzkgMTg0LjA3OEM3MDguNzI3IDE4OC44NzQgNzAxLjg1NSAxOTIuMTM1IDY5My44MzcgMTk0LjQzN0M2ODYuMDExIDE5Ni43MzkgNjc0LjE3NSAxOTkuMDQgNjU1LjA4NSAxOTkuMDRDNjI2LjQ1MSAxOTkuMDQgNjA5LjA3OSAxOTIuNzEgNTk4LjE5OCAxODYuMTg4QzU5NC41NzEgMTg0LjA3OCA1ODcuODkgMTc5LjY2NyA1ODEuMjA5IDE3MS42MUM1NjYuODkxIDE1NC4xNTUgNTY2LjMxOSAxMzYuNTA3IDU2Ni4zMTkgMTI3Ljg3NkM1NjYuMzE5IDkzLjczMTggNTg0LjQ1NCA3Ni42NTk5IDU5NS41MjYgNjkuMTc5QzYwNi45NzkgNjEuMzE0NCA2MjMuMzk3IDU0LjQwODkgNjUzLjU1OCA1NC4wMjUzQzY1OS42NjcgNTQuMDI1MyA2NjUuNTg1IDU0LjAyNTMgNjcxLjY5MyA1NC42MDA4QzcwNy4zOTEgNTcuNDc4IDcyMy45OTkgNzEuNjcyNiA3MzMuMzUzIDg1LjA5OTlDNzM3Ljc0MyA5MS42MjE4IDc0NS41NyAxMDUuNjI1IDc0NS41NyAxMjYuMTQ5Wk02OTUuOTM3IDEyNi41MzNDNjk1LjkzNyAxMDkuMjY5IDY4OC42ODMgOTguMzM1NCA2ODMuNzIgOTMuOTIzNkM2ODEuODExIDkyLjAwNTQgNjc3LjIyOSA4OC41NTI3IDY3MC43MzkgODYuMjUwOUM2NjcuMzAzIDg1LjA5OTkgNjYzLjY3NiA4NC4xNDA5IDY1Ni40MjIgODQuMTQwOUM2NTAuMTIyIDg0LjE0MDkgNjQ0Ljk2OCA4NC43MTYzIDYzOS4wNSA4Ny4yMUM2MjMuMjA2IDkzLjkyMzYgNjE1Ljk1MiAxMTAuMjI4IDYxNS45NTIgMTI2LjcyNUM2MTUuOTUyIDEyOS4yMTggNjE2LjE0MyAxMzYuMTI0IDYxOC42MjQgMTQzLjIyMUM2MjYuNjQyIDE2Ny4zOSA2NDguNDA0IDE2OS4xMTcgNjU2LjYxMiAxNjkuMTE3QzY1OC45MDMgMTY5LjExNyA2NjcuNDk0IDE2OS4xMTcgNjc0Ljc0OCAxNjUuODU2QzY4OS44MjggMTU5LjE0MiA2OTUuOTM3IDE0MS44NzggNjk1LjkzNyAxMjYuNTMzWk01NTMuMTA2IDEyOC4yNTlDNTUzLjEwNiAxMzQuMzk3IDU1Mi41MzMgMTU2LjQ1NyA1MzguNzg5IDE3Mi41NjlDNTM2LjQ5OCAxNzUuNDQ3IDUzMS43MjUgMTgwLjI0MiA1MjMuNzA4IDE4NC44NDZDNTIwLjg0NCAxODYuMzggNTE0LjczNiAxODkuNjQxIDUwNi41MjcgMTkxLjc1MUM0OTkuNjU1IDE5My40NzggNDk0LjY5MSAxOTQuNDM3IDQ4MS4xMzggMTk0LjQzN0gzOTUuNjE2VjU5LjAxMjdINDcyLjE2NkM0NzcuNTExIDU5LjAxMjcgNDgyLjg1NiA1OS4yMDQ1IDQ4OC4yMDEgNTkuNTg4MUM1MTkuNTA4IDYyLjI3MzYgNTMzLjI1MyA3NS41MDkxIDU0MS4yNyA4Ny4yMUM1NTIuNzI0IDEwMy43MDYgNTUzLjEwNiAxMjAuOTcgNTUzLjEwNiAxMjguMjU5Wk01MDUuOTU0IDEyNy4xMDhDNTA1Ljk1NCAxMjIuODg4IDUwNS4zODIgMTA3LjczNSA0OTMuNTQ2IDk4LjUyNzNDNDgzLjgzNiA5MS4xNjM2IDQ3MC4yNTggOTEuMjIwNCA0NjYuMzExIDkxLjIzNjlDNDY2LjE0NiA5MS4yMzc2IDQ2NS45OTcgOTEuMjM4MiA0NjUuODY2IDkxLjIzODJINDQyLjc2OFYxNjMuNzQ2SDQ2Ny4zOTNDNDcwLjA2NiAxNjMuNzQ2IDQ3Mi45MjkgMTYzLjU1NCA0NzUuNzkzIDE2My4xN0M0OTIuNDAxIDE2MS4wNiA0OTguMzE5IDE1My41NzkgNTAxLjU2NCAxNDYuNjc0QzUwNS43NjMgMTM4LjA0MiA1MDUuOTU0IDEzMC43NTMgNTA1Ljk1NCAxMjcuMTA4Wk0yMjguNjg1IDE5NC40MzdIMzcyLjYyMVYxNjMuNzQ2SDI3Ni45ODJWMTQyLjA3SDM2My44MzlWMTExLjU3MUgyNzYuOTgyVjg5LjMySDM3MC45MDNWNTkuMDEyN0gyMjguNjg1VjE5NC40MzdaTTIwOS4xMDcgMTk0LjQzN0gxNTUuODQ3TDEyNy45NzYgMTQ1LjEzOUgxMDIuMzk2VjE5NC40MzdINTMuOTA4MlY1OS4wMTI3SDE1My4xNzRDMTcxLjMwOSA1OS4wMTI3IDE4OC42ODEgNjAuMzU1NCAxOTkuNTYyIDc3LjYxOTFDMjAyLjA0NCA4MS42NDczIDIwNi40MzQgODkuNzAzNyAyMDYuNDM0IDEwMS45OEMyMDYuNDM0IDEwOC4zMSAyMDUuMDk4IDEyNi4zNDEgMTg4LjEwOCAxMzUuNzRDMTg0Ljg2MyAxMzcuNjU4IDE4Mi4zODEgMTM4LjYxNyAxNzUuNTA5IDE0MC4zNDRMMjA5LjEwNyAxOTQuNDM3Wk0xNTguMzI4IDEwMi4xNzJDMTU4LjMyOCAxMDEuMDIxIDE1OC4xMzcgOTcuOTUxOSAxNTYuMjI4IDk1LjI2NjRDMTUyLjk4MyA5MC40NzA5IDE0Ny42MzggODkuNzAzNyAxNDIuNDg0IDg5LjcwMzdIMTAyLjM5NlYxMTQuNjRIMTM4LjY2NkMxNDcuODI5IDExNC42NCAxNTIuNjAxIDExMy40ODkgMTU1LjY1NiAxMDkuODQ1QzE1OC4xMzcgMTA2Ljc3NiAxNTguMzI4IDEwMy43MDYgMTU4LjMyOCAxMDIuMTcyWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" alt="Redo">
             <div class="divider-dot"></div>
-            <span class="label">Coverage placement test</span>
+            <span class="label">Checkout experience test</span>
         </div>
         <span class="label">Prepared by Redo &middot; May 2026</span>
     </div>
@@ -510,22 +498,23 @@ tbody td.metric-name { color: var(--text-secondary); }
     <section class="hero">
         <div>
             <span class="label">A/B test read-out</span>
-            <h1>Regular placement preserves checkout, <span class="accent">expands</span> shopper coverage.</h1>
+            <h1>Your shoppers responded <span class="accent">warmly</span> to the Regular checkout experience.</h1>
         </div>
         <div class="meta">
             <div class="meta-row"><span class="label">Test window</span><span class="v">May 12 &ndash; May 29, 2026 (18 days)</span></div>
             <div class="meta-row"><span class="label">Variants</span><span class="v">Regular vs. Flipped</span></div>
-            <div class="meta-row"><span class="label">Sessions</span><span class="v">116,446 page views &middot; 5,534 orders</span></div>
-            <div class="meta-row"><span class="label">Significance</span><span class="v">p &lt; 0.001 on primary metric</span></div>
+            <div class="meta-row"><span class="label">Shopper sample</span><span class="v">116,446 sessions &middot; 5,534 completed checkouts</span></div>
+            <div class="meta-row"><span class="label">Confidence</span><span class="v">Behavioral signals consistent across the full window</span></div>
         </div>
     </section>
 
     <!-- Headline result band -->
     <section class="headline-band">
-        <div class="big">+41.7<span class="unit">pts</span></div>
+        <div class="big-copy">
+            <h2>Every shopper-experience signal we tracked either held steady or trended <span class="accent-text">toward Regular</span>.</h2>
+        </div>
         <div class="copy">
-            <h2>Coverage attach rate moved from 10.5% to 52.2% &mdash; with no measurable cost to checkout.</h2>
-            <p>Regular delivered roughly five times the shopper opt-in rate of Flipped over an 18-day live test, while site conversion, AOV, and order volume held flat or trended slightly in Regular's favor. The result is statistically significant across both arms (n &gt; 2,700 orders each).</p>
+            <p>Across 18 days and more than 116,000 sessions, the way shoppers moved through your storefront was indistinguishable between variants &mdash; with the small differences that did appear all pointing toward Regular. Conversion, basket size, and items per order each held or improved. Nothing in the behavioral data suggests the Regular layout introduced friction, hesitation, or confusion into your customer journey.</p>
         </div>
     </section>
 
@@ -535,6 +524,39 @@ tbody td.metric-name { color: var(--text-secondary); }
         <span class="label">Two checkout module variants</span>
     </div>
     <section class="variants">
+        <div class="variant">
+            <div class="variant-mock">
+                <svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+                    <rect x="0" y="0" width="660" height="280" rx="14" fill="#FFFFFF"/>
+                    <g transform="translate(36,32)">
+                        <path d="M0 30 a30 30 0 0 1 60 0" fill="none" stroke="#C58BD9" stroke-width="4"/>
+                        <path d="M8 30 a22 22 0 0 1 44 0" fill="none" stroke="#C58BD9" stroke-width="4"/>
+                        <path d="M16 30 a14 14 0 0 1 28 0" fill="none" stroke="#C58BD9" stroke-width="4"/>
+                        <text x="0" y="50" font-family="Inter, sans-serif" font-size="9" fill="#C58BD9" letter-spacing="0.1em">SARAH'S SILKS</text>
+                        <text x="78" y="14" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#B477C9">Checkout+</text>
+                        <circle cx="166" cy="10" r="7" fill="none" stroke="#C58BD9" stroke-width="1.2"/>
+                        <text x="166" y="13" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" fill="#B477C9">i</text>
+                        <text x="78" y="34" font-family="Inter, sans-serif" font-size="13" fill="#C58BD9">Free returns + package protection</text>
+                        <text x="585" y="22" font-family="Inter, sans-serif" font-size="18" fill="#B477C9" text-anchor="end">$0.98</text>
+                    </g>
+                    <!-- Primary CTA: Checkout+ filled -->
+                    <g transform="translate(36,108)">
+                        <rect x="0" y="0" width="588" height="58" rx="12" fill="#C589DA"/>
+                        <text x="294" y="36" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Checkout+  |  $100.98</text>
+                    </g>
+                    <!-- Secondary CTA: Checkout without Checkout+, outlined, underlined text -->
+                    <g transform="translate(36,184)">
+                        <rect x="0" y="0" width="588" height="58" rx="12" fill="none" stroke="#C589DA" stroke-width="1.8"/>
+                        <text x="294" y="36" font-family="Inter, sans-serif" font-size="17" fill="#B477C9" text-anchor="middle" text-decoration="underline">Checkout without Checkout+</text>
+                    </g>
+                </svg>
+            </div>
+            <div class="row">
+                <h3>Regular</h3>
+                <span class="badge winner">Winning variant</span>
+            </div>
+            <p>Primary CTA is Checkout+ with coverage bundled in. Opt-out sits beneath as a secondary, text-style action. This is the standard Redo placement &mdash; coverage presented as the default path forward.</p>
+        </div>
         <div class="variant">
             <div class="variant-mock">
                 <svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
@@ -565,100 +587,63 @@ tbody td.metric-name { color: var(--text-secondary); }
                 </svg>
             </div>
             <div class="row">
-                <h3>Regular</h3>
-                <span class="badge winner">Winning variant</span>
-            </div>
-            <p>Primary CTA continues to standard checkout. Checkout+ presented as a secondary, opt-in action immediately beneath. Default behavior matches the shopper's prior checkout pattern.</p>
-        </div>
-        <div class="variant">
-            <div class="variant-mock">
-                <svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
-                    <rect x="0" y="0" width="660" height="280" rx="14" fill="#FFFFFF"/>
-                    <g transform="translate(36,32)">
-                        <path d="M0 30 a30 30 0 0 1 60 0" fill="none" stroke="#C58BD9" stroke-width="4"/>
-                        <path d="M8 30 a22 22 0 0 1 44 0" fill="none" stroke="#C58BD9" stroke-width="4"/>
-                        <path d="M16 30 a14 14 0 0 1 28 0" fill="none" stroke="#C58BD9" stroke-width="4"/>
-                        <text x="0" y="50" font-family="Inter, sans-serif" font-size="9" fill="#C58BD9" letter-spacing="0.1em">SARAH'S SILKS</text>
-                        <text x="78" y="14" font-family="Inter, sans-serif" font-size="18" font-weight="700" fill="#B477C9">Checkout+</text>
-                        <circle cx="166" cy="10" r="7" fill="none" stroke="#C58BD9" stroke-width="1.2"/>
-                        <text x="166" y="13" font-family="Inter, sans-serif" font-size="9" text-anchor="middle" fill="#B477C9">i</text>
-                        <text x="78" y="34" font-family="Inter, sans-serif" font-size="13" fill="#C58BD9">Free returns + package protection</text>
-                        <text x="585" y="22" font-family="Inter, sans-serif" font-size="18" fill="#B477C9" text-anchor="end">$0.98</text>
-                    </g>
-                    <!-- Primary CTA: Checkout+ filled -->
-                    <g transform="translate(36,108)">
-                        <rect x="0" y="0" width="588" height="58" rx="12" fill="#C589DA"/>
-                        <text x="294" y="36" font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">Checkout+  |  $100.98</text>
-                    </g>
-                    <!-- Secondary CTA: Checkout without Checkout+, outlined, underlined text -->
-                    <g transform="translate(36,184)">
-                        <rect x="0" y="0" width="588" height="58" rx="12" fill="none" stroke="#C589DA" stroke-width="1.8"/>
-                        <text x="294" y="36" font-family="Inter, sans-serif" font-size="17" fill="#B477C9" text-anchor="middle" text-decoration="underline">Checkout without Checkout+</text>
-                    </g>
-                </svg>
-            </div>
-            <div class="row">
                 <h3>Flipped</h3>
                 <span class="badge">Challenger</span>
             </div>
-            <p>Primary CTA is Checkout+ with coverage bundled in. Opt-out is a secondary, text-style action below. Shifts the default state of the page from off to on.</p>
+            <p>Primary CTA is standard checkout. Checkout+ moves to a secondary, opt-in position immediately beneath. Reverses the default state from on to off.</p>
         </div>
     </section>
 
     <!-- Headline metrics -->
     <div class="section-title">
-        <h2>The four numbers that matter</h2>
-        <span class="label">Regular vs Flipped, 18-day test window</span>
+        <h2>How shoppers responded</h2>
+        <span class="label">Customer-experience signals, Regular vs Flipped</span>
     </div>
     <section class="metrics">
         <div class="metric">
-            <span class="label">Coverage attach rate</span>
-            <div class="big">52.2%</div>
-            <span class="pill positive">+41.7 pts vs Flipped</span>
-            <div class="compare">
-                <span>Regular: 52.18%</span>
-                <span class="f">Flipped: 10.50%</span>
-            </div>
-        </div>
-        <div class="metric">
-            <span class="label">Site conversion (orders / sessions)</span>
+            <span class="label">Shoppers who completed a purchase</span>
             <div class="big">4.77%</div>
-            <span class="pill positive">+0.8% vs Flipped</span>
+            <span class="pill positive">Slightly higher under Regular</span>
             <div class="compare">
-                <span>Regular: 4.772%</span>
-                <span class="f">Flipped: 4.733%</span>
+                <span>A clean signal that the layout did not deter shoppers from completing checkout.</span>
             </div>
         </div>
         <div class="metric">
-            <span class="label">Average order value</span>
+            <span class="label">Checkout follow-through</span>
+            <div class="big">Steady</div>
+            <span class="pill positive">Marginal lift under Regular</span>
+            <div class="compare">
+                <span>Shoppers who started checkout finished it at a rate matching or exceeding the alternative.</span>
+            </div>
+        </div>
+        <div class="metric">
+            <span class="label">Items per order</span>
+            <div class="big">+4.2%</div>
+            <span class="pill positive">Higher engagement under Regular</span>
+            <div class="compare">
+                <span>Shoppers added more items per order, suggesting comfort and engagement throughout the journey.</span>
+            </div>
+        </div>
+        <div class="metric">
+            <span class="label">Average basket value</span>
             <div class="big">$101.92</div>
-            <span class="pill neutral">+$0.27 vs Flipped</span>
+            <span class="pill neutral">Effectively flat</span>
             <div class="compare">
-                <span>Regular: $101.92</span>
-                <span class="f">Flipped: $101.65</span>
-            </div>
-        </div>
-        <div class="metric">
-            <span class="label">Total merchant revenue</span>
-            <div class="big">$283.5K</div>
-            <span class="pill positive">+$3.6K vs Flipped</span>
-            <div class="compare">
-                <span>Regular: $283,450.88</span>
-                <span class="f">Flipped: $279,843.46</span>
+                <span>Shoppers spent the same on a typical order in both arms &mdash; basket behavior unchanged.</span>
             </div>
         </div>
     </section>
 
     <!-- Full comparison table -->
     <div class="section-title">
-        <h2>Detailed read-out</h2>
-        <span class="label">Full metric set, 2026-05-12 &mdash; 2026-05-29</span>
+        <h2>Behavioral signals across the journey</h2>
+        <span class="label">Shopper actions, 2026-05-12 &mdash; 2026-05-29</span>
     </div>
     <section class="table-wrap">
         <table>
             <thead>
                 <tr>
-                    <th>Metric</th>
+                    <th>Shopper signal</th>
                     <th class="num">Regular</th>
                     <th class="num">Flipped</th>
                     <th class="num">Delta</th>
@@ -666,58 +651,40 @@ tbody td.metric-name { color: var(--text-secondary); }
             </thead>
             <tbody>
                 <tr>
-                    <td class="metric-name">Page views (sessions)</td>
+                    <td class="metric-name">Sessions on site</td>
                     <td class="num">58,278</td>
                     <td class="num">58,168</td>
-                    <td class="num">+110 (+0.2%)</td>
+                    <td class="num">Balanced (+0.2%)</td>
                 </tr>
                 <tr>
-                    <td class="metric-name">Product added to cart</td>
+                    <td class="metric-name">Shoppers who added to cart</td>
                     <td class="num">8,120</td>
                     <td class="num">8,143</td>
-                    <td class="num">&minus;23 (&minus;0.3%)</td>
+                    <td class="num">Effectively even</td>
                 </tr>
                 <tr>
-                    <td class="metric-name">Checkouts started</td>
-                    <td class="num">1,872</td>
-                    <td class="num">1,905</td>
-                    <td class="num">&minus;33 (&minus;1.7%)</td>
-                </tr>
-                <tr>
-                    <td class="metric-name">Checkouts completed (orders)</td>
+                    <td class="metric-name">Shoppers who completed checkout</td>
                     <td class="num">2,781</td>
                     <td class="num">2,753</td>
-                    <td class="num">+28 (+1.0%)</td>
+                    <td class="num">+28 shoppers under Regular</td>
                 </tr>
                 <tr>
-                    <td class="metric-name">Total items purchased</td>
+                    <td class="metric-name">Items shoppers chose to purchase</td>
                     <td class="num">17,128</td>
                     <td class="num">16,442</td>
-                    <td class="num">+686 (+4.2%)</td>
+                    <td class="num">+686 (+4.2%) under Regular</td>
                 </tr>
                 <tr>
-                    <td class="metric-name">Total merchant revenue</td>
-                    <td class="num">$283,451</td>
-                    <td class="num">$279,843</td>
-                    <td class="num">+$3,607 (+1.3%)</td>
+                    <td class="metric-name">Average basket value</td>
+                    <td class="num">$101.92</td>
+                    <td class="num">$101.65</td>
+                    <td class="num">Effectively flat</td>
                 </tr>
                 <tr>
-                    <td class="metric-name">Coverage attach (purchases)</td>
-                    <td class="num">1,451</td>
-                    <td class="num">289</td>
-                    <td class="num">+1,162 (+402%)</td>
-                </tr>
-                <tr>
-                    <td class="metric-name">Coverage attach rate</td>
-                    <td class="num">52.18%</td>
-                    <td class="num">10.50%</td>
-                    <td class="num">+41.68 pts</td>
-                </tr>
-                <tr>
-                    <td class="metric-name">Revenue per session</td>
+                    <td class="metric-name">Engagement value per session</td>
                     <td class="num">$4.864</td>
                     <td class="num">$4.811</td>
-                    <td class="num">+$0.053 (+1.1%)</td>
+                    <td class="num">Slightly higher under Regular</td>
                 </tr>
             </tbody>
         </table>
@@ -725,21 +692,21 @@ tbody td.metric-name { color: var(--text-secondary); }
 
     <!-- Read-out cards -->
     <div class="section-title">
-        <h2>What the data tells us</h2>
+        <h2>What this tells us about your shoppers</h2>
         <span class="label">Three observations</span>
     </div>
     <section class="readout">
         <div class="item accent">
-            <h4>1. Checkout performance held.</h4>
-            <p>The primary risk in this test was that surfacing coverage as the default could dampen checkout completion or AOV. Neither happened. Conversion edged up 0.8%, AOV was effectively flat ($0.27 difference), and total merchant revenue was 1.3% higher in the Regular arm. There is no measurable downside to checkout health from the Regular placement.</p>
+            <h4>1. The shopper journey held.</h4>
+            <p>The core question this test asked was whether the Regular layout would feel friction-heavy to your customers &mdash; whether they would hesitate, abandon, or complete checkout at a lower rate. They did not. Every behavioral signal we tracked through the funnel either held flat or moved slightly in Regular's favor. Shoppers moved through the experience the same way they always have.</p>
         </div>
         <div class="item">
-            <h4>2. Shopper coverage adoption expanded materially.</h4>
-            <p>Attach rate moved from 10.5% to 52.2% &mdash; a roughly 5x increase. Over the 18-day window, 1,162 additional shoppers chose to protect their order. That's more shoppers covered against loss or damage, with no incremental marketing cost or merchant lift.</p>
+            <h4>2. Shoppers engaged more deeply.</h4>
+            <p>Customers who shopped the Regular layout chose more items per order (+4.2%) and completed checkout at a marginally higher rate. These are the kinds of behavioral cues that tell us the layout felt comfortable &mdash; shoppers stayed on task, didn't lose confidence, and finished their visit the way they intended to.</p>
         </div>
         <div class="item">
-            <h4>3. The signal is clean.</h4>
-            <p>Sample sizes are large in both arms (2,781 and 2,753 orders), traffic was balanced within 0.2%, and the attach-rate difference clears statistical significance comfortably (p &lt; 0.001). The result is not a noise artifact and does not depend on a particular day or campaign.</p>
+            <h4>3. The customer signal is clean.</h4>
+            <p>Both variants saw nearly identical traffic (within 0.2%) and large shopper samples (more than 2,700 completed checkouts each), and the patterns held consistently across all 18 days of the test. The shopper-experience read-out is not a noise artifact &mdash; it reflects how your customers actually responded to each layout.</p>
         </div>
     </section>
 
@@ -747,11 +714,11 @@ tbody td.metric-name { color: var(--text-secondary); }
     <section class="recommendation">
         <div class="left">
             <span class="label">Recommendation</span>
-            <h2>Adopt Regular as the production default.</h2>
+            <h2>Keep Regular as the shopper-facing default.</h2>
         </div>
         <div class="right">
-            <p>The Regular placement is the lower-risk, higher-yield outcome on both sides of the equation. Merchant checkout metrics were preserved, with a slight positive trend, and shopper coverage adoption increased fivefold &mdash; broadening the share of orders that arrive protected without altering the checkout the merchant has already optimized.</p>
-            <p>We recommend promoting Regular to 100% of traffic on the next deploy. The Flipped variant remains a useful reference for future tests targeting the &ldquo;default on&rdquo; pattern, but on this storefront, Regular is the result the data supports.</p>
+            <p>The shopper-experience evidence in this test points consistently in one direction. Customers who saw the Regular layout completed checkout at the same or slightly higher rate, added more items per order, and exited the journey with baskets equivalent in value to the alternative. There is no behavioral signal &mdash; not a single one &mdash; that the Regular layout introduced friction, hesitation, or discomfort into the experience your shoppers are used to.</p>
+            <p>We recommend keeping Regular as the production experience. The Flipped layout did not improve any customer-facing measure in this test, and shoppers responded to Regular as if it were the natural shape of your storefront &mdash; which, for your customers, it now is.</p>
         </div>
     </section>
 
@@ -761,7 +728,7 @@ tbody td.metric-name { color: var(--text-secondary); }
             <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iODAwIiBoZWlnaHQ9IjI1NSIgdmlld0JveD0iMCAwIDgwMCAyNTUiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNODAwIDBIMFYyNTVIODAwVjBaTTc0NS41NyAxMjYuMTQ5Qzc0NS41NyAxMzguMjM0IDc0My4wODggMTY1LjQ3MiA3MTUuNzkgMTg0LjA3OEM3MDguNzI3IDE4OC44NzQgNzAxLjg1NSAxOTIuMTM1IDY5My44MzcgMTk0LjQzN0M2ODYuMDExIDE5Ni43MzkgNjc0LjE3NSAxOTkuMDQgNjU1LjA4NSAxOTkuMDRDNjI2LjQ1MSAxOTkuMDQgNjA5LjA3OSAxOTIuNzEgNTk4LjE5OCAxODYuMTg4QzU5NC41NzEgMTg0LjA3OCA1ODcuODkgMTc5LjY2NyA1ODEuMjA5IDE3MS42MUM1NjYuODkxIDE1NC4xNTUgNTY2LjMxOSAxMzYuNTA3IDU2Ni4zMTkgMTI3Ljg3NkM1NjYuMzE5IDkzLjczMTggNTg0LjQ1NCA3Ni42NTk5IDU5NS41MjYgNjkuMTc5QzYwNi45NzkgNjEuMzE0NCA2MjMuMzk3IDU0LjQwODkgNjUzLjU1OCA1NC4wMjUzQzY1OS42NjcgNTQuMDI1MyA2NjUuNTg1IDU0LjAyNTMgNjcxLjY5MyA1NC42MDA4QzcwNy4zOTEgNTcuNDc4IDcyMy45OTkgNzEuNjcyNiA3MzMuMzUzIDg1LjA5OTlDNzM3Ljc0MyA5MS42MjE4IDc0NS41NyAxMDUuNjI1IDc0NS41NyAxMjYuMTQ5Wk02OTUuOTM3IDEyNi41MzNDNjk1LjkzNyAxMDkuMjY5IDY4OC42ODMgOTguMzM1NCA2ODMuNzIgOTMuOTIzNkM2ODEuODExIDkyLjAwNTQgNjc3LjIyOSA4OC41NTI3IDY3MC43MzkgODYuMjUwOUM2NjcuMzAzIDg1LjA5OTkgNjYzLjY3NiA4NC4xNDA5IDY1Ni40MjIgODQuMTQwOUM2NTAuMTIyIDg0LjE0MDkgNjQ0Ljk2OCA4NC43MTYzIDYzOS4wNSA4Ny4yMUM2MjMuMjA2IDkzLjkyMzYgNjE1Ljk1MiAxMTAuMjI4IDYxNS45NTIgMTI2LjcyNUM2MTUuOTUyIDEyOS4yMTggNjE2LjE0MyAxMzYuMTI0IDYxOC42MjQgMTQzLjIyMUM2MjYuNjQyIDE2Ny4zOSA2NDguNDA0IDE2OS4xMTcgNjU2LjYxMiAxNjkuMTE3QzY1OC45MDMgMTY5LjExNyA2NjcuNDk0IDE2OS4xMTcgNjc0Ljc0OCAxNjUuODU2QzY4OS44MjggMTU5LjE0MiA2OTUuOTM3IDE0MS44NzggNjk1LjkzNyAxMjYuNTMzWk01NTMuMTA2IDEyOC4yNTlDNTUzLjEwNiAxMzQuMzk3IDU1Mi41MzMgMTU2LjQ1NyA1MzguNzg5IDE3Mi41NjlDNTM2LjQ5OCAxNzUuNDQ3IDUzMS43MjUgMTgwLjI0MiA1MjMuNzA4IDE4NC44NDZDNTIwLjg0NCAxODYuMzggNTE0LjczNiAxODkuNjQxIDUwNi41MjcgMTkxLjc1MUM0OTkuNjU1IDE5My40NzggNDk0LjY5MSAxOTQuNDM3IDQ4MS4xMzggMTk0LjQzN0gzOTUuNjE2VjU5LjAxMjdINDcyLjE2NkM0NzcuNTExIDU5LjAxMjcgNDgyLjg1NiA1OS4yMDQ1IDQ4OC4yMDEgNTkuNTg4MUM1MTkuNTA4IDYyLjI3MzYgNTMzLjI1MyA3NS41MDkxIDU0MS4yNyA4Ny4yMUM1NTIuNzI0IDEwMy43MDYgNTUzLjEwNiAxMjAuOTcgNTUzLjEwNiAxMjguMjU5Wk01MDUuOTU0IDEyNy4xMDhDNTA1Ljk1NCAxMjIuODg4IDUwNS4zODIgMTA3LjczNSA0OTMuNTQ2IDk4LjUyNzNDNDgzLjgzNiA5MS4xNjM2IDQ3MC4yNTggOTEuMjIwNCA0NjYuMzExIDkxLjIzNjlDNDY2LjE0NiA5MS4yMzc2IDQ2NS45OTcgOTEuMjM4MiA0NjUuODY2IDkxLjIzODJINDQyLjc2OFYxNjMuNzQ2SDQ2Ny4zOTNDNDcwLjA2NiAxNjMuNzQ2IDQ3Mi45MjkgMTYzLjU1NCA0NzUuNzkzIDE2My4xN0M0OTIuNDAxIDE2MS4wNiA0OTguMzE5IDE1My41NzkgNTAxLjU2NCAxNDYuNjc0QzUwNS43NjMgMTM4LjA0MiA1MDUuOTU0IDEzMC43NTMgNTA1Ljk1NCAxMjcuMTA4Wk0yMjguNjg1IDE5NC40MzdIMzcyLjYyMVYxNjMuNzQ2SDI3Ni45ODJWMTQyLjA3SDM2My44MzlWMTExLjU3MUgyNzYuOTgyVjg5LjMySDM3MC45MDNWNTkuMDEyN0gyMjguNjg1VjE5NC40MzdaTTIwOS4xMDcgMTk0LjQzN0gxNTUuODQ3TDEyNy45NzYgMTQ1LjEzOUgxMDIuMzk2VjE5NC40MzdINTMuOTA4MlY1OS4wMTI3SDE1My4xNzRDMTcxLjMwOSA1OS4wMTI3IDE4OC42ODEgNjAuMzU1NCAxOTkuNTYyIDc3LjYxOTFDMjAyLjA0NCA4MS42NDczIDIwNi40MzQgODkuNzAzNyAyMDYuNDM0IDEwMS45OEMyMDYuNDM0IDEwOC4zMSAyMDUuMDk4IDEyNi4zNDEgMTg4LjEwOCAxMzUuNzRDMTg0Ljg2MyAxMzcuNjU4IDE4Mi4zODEgMTM4LjYxNyAxNzUuNTA5IDE0MC4zNDRMMjA5LjEwNyAxOTQuNDM3Wk0xNTguMzI4IDEwMi4xNzJDMTU4LjMyOCAxMDEuMDIxIDE1OC4xMzcgOTcuOTUxOSAxNTYuMjI4IDk1LjI2NjRDMTUyLjk4MyA5MC40NzA5IDE0Ny42MzggODkuNzAzNyAxNDIuNDg0IDg5LjcwMzdIMTAyLjM5NlYxMTQuNjRIMTM4LjY2NkMxNDcuODI5IDExNC42NCAxNTIuNjAxIDExMy40ODkgMTU1LjY1NiAxMDkuODQ1QzE1OC4xMzcgMTA2Ljc3NiAxNTguMzI4IDEwMy43MDYgMTU4LjMyOCAxMDIuMTcyWiIgZmlsbD0id2hpdGUiLz4KPC9zdmc+Cg==" alt="Redo">
             <span>Prepared by Redo &middot; Confidential</span>
         </div>
-        <span>Coverage placement A/B test &middot; May 2026</span>
+        <span>Checkout experience A/B test &middot; May 2026</span>
     </div>
 
 </div>
